@@ -14,6 +14,7 @@
   --text-2: #a6a6ae;
   --muted: #8b8b94;
   --accent: #a92134;
+  --brand-red: #d3263a;
   --accent-text: #e67c89;
   --in-tune: #7fcb9d;
   --radius: 8px;
@@ -491,6 +492,36 @@ footer.site nav {
 
 .footer-brand p {
   max-width: 24ch;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.social-links a {
+  display: inline-grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--brand-red);
+}
+
+.social-links a:hover,
+.social-links a:focus-visible {
+  border-color: currentColor;
+}
+
+.footer-brand .footer-credit {
+  max-width: none;
+  margin-block: 16px 0;
+}
+
+.contact-social {
+  margin-block: 32px;
 }
 
 footer.site h2 {
