@@ -1,17 +1,17 @@
 {
-  "version": "0.1.1",
+  "version": "0.2.0",
   "platforms": {
     "windows-x86_64-nsis": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUTnFDa2hPSUovalNMaDRIN3Y0ZXFQL1EzcXVFRXBXRCt4RHJmTHloWm9FUmFuVVYxTFRpblNRMkk5U0JzMmVuYXcxbGJ2VzB1SVBtL2xlcWpQKzJibVQvbzMxWGt5ckFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzYyNjE4CWZpbGU6T3NjaW5vdGVfMC4xLjFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMS4xCnhpVmdjMjdBbHN6TFBMUjI3SUF6KzZHWVV4TlZ1Umd2azNHamxaRnVkUXZYbU12Z1BmVmZZNWFGTFBvbDVpNWxZVGpma1Ftd2VYbWNaZlR1T1dmQUJ3PT0K",
-      "url": "https://oscinote.com/downloads/Oscinote_0.1.1_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUTnFDa2hPSUovalFqcEhCa1djTlUwdWdpcyttaG9zT2hGcTVRMnpDWHQxczI2cUtaMmJxWkZYVldNRGpQalZUMHVjNmxiRDVqWDdrMGxjdTBDSFRQTE8yZGh1NzhrZ1FjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjYzMjUwCWZpbGU6T3NjaW5vdGVfMC4yLjBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4wClBYckZsZFArQy9DOWxtR0owdWk2Zk9WWEJ6YTVoQ0g5SE9vdEU5aTdwdGkyVmtSK0ZqdGVLTXRCZE9CTTh1cnZIKzZqNlo4THFudWU0V2FsZ2FQd0J3PT0K",
+      "url": "https://oscinote.com/downloads/Oscinote_0.2.0_x64-setup.exe"
     },
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUTnFDa2hPSUovalNMaDRIN3Y0ZXFQL1EzcXVFRXBXRCt4RHJmTHloWm9FUmFuVVYxTFRpblNRMkk5U0JzMmVuYXcxbGJ2VzB1SVBtL2xlcWpQKzJibVQvbzMxWGt5ckFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzYyNjE4CWZpbGU6T3NjaW5vdGVfMC4xLjFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMS4xCnhpVmdjMjdBbHN6TFBMUjI3SUF6KzZHWVV4TlZ1Umd2azNHamxaRnVkUXZYbU12Z1BmVmZZNWFGTFBvbDVpNWxZVGpma1Ftd2VYbWNaZlR1T1dmQUJ3PT0K",
-      "url": "https://oscinote.com/downloads/Oscinote_0.1.1_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUTnFDa2hPSUovalFqcEhCa1djTlUwdWdpcyttaG9zT2hGcTVRMnpDWHQxczI2cUtaMmJxWkZYVldNRGpQalZUMHVjNmxiRDVqWDdrMGxjdTBDSFRQTE8yZGh1NzhrZ1FjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjYzMjUwCWZpbGU6T3NjaW5vdGVfMC4yLjBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4wClBYckZsZFArQy9DOWxtR0owdWk2Zk9WWEJ6YTVoQ0g5SE9vdEU5aTdwdGkyVmtSK0ZqdGVLTXRCZE9CTTh1cnZIKzZqNlo4THFudWU0V2FsZ2FQd0J3PT0K",
+      "url": "https://oscinote.com/downloads/Oscinote_0.2.0_x64-setup.exe"
     },
     "linux-x86_64-deb": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUTnFDa2hPSUovamJMcWtMU2t5Y0E0Y1Rxa25HdDVrRi9rQjkyeXU4VW9rWDlPczNxcCs1Rkp4Y3gvTzlzVzlUV284MzRhdklheHBVVkI4VzZIOERsM3ArOXJ0Q3ZPRUFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzYzMjE3CWZpbGU6T3NjaW5vdGVfMC4xLjFfYW1kNjQuZGViCXZlcnNpb246MC4xLjEKQ2Ftdy9oYncweklWNmhNOFFxdjc0WGtIZEV5dnV6QVpzSmovN0xaTWZvTS9MYjZDUHpSQjVvTjhwSC84YWE0QUlvMFNGbDZ0WjJZTW80U0RLZlpxQVE9PQo=",
-      "url": "https://oscinote.com/downloads/Oscinote_0.1.1_amd64.deb"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUTnFDa2hPSUovallmSHVHVnROVjNpdFVoUW9wQUVOeUptbStyNnhPemEvM1lxdTkxNExyTXBaUXB5Z2RjUXE2S1lsNHZITU9sS3NCaFBPT0VuNGhkMWRqYkVTbGhta2dJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjYzMjE0CWZpbGU6T3NjaW5vdGVfMC4yLjBfYW1kNjQuZGViCXZlcnNpb246MC4yLjAKVkdjZWtEVjFGbWUvWUpWOFNKTDl1ajR1U0ZTeEI5Y2NabTlsL3B3NWRtUTZDMWtOempUc3NmZ0ZSMTRhRkFoRWxXanF5WDRlQVlGaW5qSVZhcjlFQVE9PQo=",
+      "url": "https://oscinote.com/downloads/Oscinote_0.2.0_amd64.deb"
     }
   }
 }
