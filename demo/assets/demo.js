@@ -3656,7 +3656,7 @@ var qt = /* @__PURE__ */ e(((e) => {
 		movementY: function(e) {
 			return "movementY" in e ? e.movementY : Kn;
 		}
-	}), Yn = Bn(Jn), L = Bn(w({}, Jn, { dataTransfer: 0 })), Xn = Bn(w({}, Un, { relatedTarget: 0 })), Zn = Bn(w({}, Vn, {
+	}), Yn = Bn(Jn), Xn = Bn(w({}, Jn, { dataTransfer: 0 })), Zn = Bn(w({}, Un, { relatedTarget: 0 })), L = Bn(w({}, Vn, {
 		animationName: 0,
 		elapsedTime: 0,
 		pseudoElement: 0
@@ -8774,14 +8774,14 @@ var qt = /* @__PURE__ */ e(((e) => {
 							l = ar;
 							break;
 						case "focusin":
-							u = "focus", l = Xn;
+							u = "focus", l = Zn;
 							break;
 						case "focusout":
-							u = "blur", l = Xn;
+							u = "blur", l = Zn;
 							break;
 						case "beforeblur":
 						case "afterblur":
-							l = Xn;
+							l = Zn;
 							break;
 						case "click": if (n.button === 2) break a;
 						case "auxclick":
@@ -8802,7 +8802,7 @@ var qt = /* @__PURE__ */ e(((e) => {
 						case "dragover":
 						case "dragstart":
 						case "drop":
-							l = L;
+							l = Xn;
 							break;
 						case "touchcancel":
 						case "touchend":
@@ -8813,7 +8813,7 @@ var qt = /* @__PURE__ */ e(((e) => {
 						case ci:
 						case li:
 						case ui:
-							l = Zn;
+							l = L;
 							break;
 						case mi:
 							l = lr;
@@ -11683,7 +11683,16 @@ var Wn = "Excerpt; mixed to mono; 30 ms fade-in, 150 ms fade-out; constant gain 
 			e.disconnect();
 		}
 	}
-}, Jn = class {
+}, Jn = (e, t, n, r, i) => ({
+	id: e,
+	min: t,
+	max: n,
+	step: r,
+	unit: i
+}), Yn = (e) => Jn("rate", .05, e, .05, "Hz");
+Yn(5), Yn(5), Yn(5), Yn(15), Yn(8), Yn(10);
+// demo/player.ts
+var Xn = class {
 	duration;
 	#e;
 	#t;
@@ -11750,7 +11759,7 @@ var Wn = "Excerpt; mixed to mono; 30 ms fade-in, 150 ms fade-out; constant gain 
 		let u = Math.min(c, Math.max(0, (e - a) / this.#i));
 		l.seek(u), t && l.play(u);
 	}
-}, Yn = {
+}, Zn = {
 	close: "Close",
 	mockData: "Example data",
 	mockDataDescription: "Example data",
@@ -11795,27 +11804,27 @@ var Wn = "Excerpt; mixed to mono; 30 ms fade-in, 150 ms fade-out; constant gain 
 	ctaTitle: "Discover the full power of Oscinote",
 	ctaBody: "This page analyses three short recordings. In the desktop app you record your own playing, practise passages slowly with 60+ exercises, compare your takes over weeks and keep everything in projects on your computer.",
 	ctaButton: "Try Oscinote Free for 7 Days"
-}, Xn = {
+}, Qn = {
 	"outside-tolerance": "more than 15 ¢ from the nearest note",
 	unstable: "wavering",
 	vibrato: "vibrato",
 	uncertain: "uncertain detection"
-}, Zn = Kn.find((e) => e.id === "allemande-goff"), Qn = Kn.find((e) => e.id === "allemande-murray"), $n = 50, er = 15, tr = {
+}, $n = Kn.find((e) => e.id === "allemande-goff"), er = Kn.find((e) => e.id === "allemande-murray"), tr = 50, nr = 15, rr = {
 	height: 220,
 	padX: 36,
 	padY: 16,
 	step: 14
-}, nr = .25, rr = {
-	closer: `${Qn.performer} closer to the note`,
-	further: `${Qn.performer} further from the note`,
+}, ir = .25, ar = {
+	closer: `${er.performer} closer to the note`,
+	further: `${er.performer} further from the note`,
 	"no-measurable-difference": "no measurable difference",
 	"not-comparable": "not comparable"
 };
-function ir() {
+function or() {
 	let [e, t] = (0, d.useState)(null), [n, r] = (0, d.useState)(!1);
 	return (0, d.useEffect)(() => {
 		let e = !0;
-		return Promise.all([mr(Zn), mr(Qn)]).then(([n, r]) => {
+		return Promise.all([gr($n), gr(er)]).then(([n, r]) => {
 			e && t({
 				a: n,
 				b: r
@@ -11829,7 +11838,7 @@ function ir() {
 		className: "demo-status",
 		role: "alert",
 		children: L.failed
-	}) : e ? /* @__PURE__ */ (0, f.jsx)(ar, {
+	}) : e ? /* @__PURE__ */ (0, f.jsx)(sr, {
 		a: e.a,
 		b: e.b
 	}) : /* @__PURE__ */ (0, f.jsx)("p", {
@@ -11838,14 +11847,14 @@ function ir() {
 		children: L.analysing
 	});
 }
-function ar({ a: e, b: t }) {
+function sr({ a: e, b: t }) {
 	let n = (0, d.useMemo)(() => Rn(e.result, t.result), [e, t]), r = n.pairs.filter((e) => e.kind === "pair" && e.centsA !== null && e.centsB !== null), [i, a] = (0, d.useState)(0), o = (0, d.useMemo)(() => ({
-		a: new Jn(e.samples, e.sampleRate, {
+		a: new Xn(e.samples, e.sampleRate, {
 			a: 0,
 			b: 1,
 			enabled: !1
 		}),
-		b: new Jn(t.samples, t.sampleRate, {
+		b: new Xn(t.samples, t.sampleRate, {
 			a: 0,
 			b: 1,
 			enabled: !1
@@ -11861,9 +11870,9 @@ function ar({ a: e, b: t }) {
 		o[e === "a" ? "b" : "a"].pause(), n.play(t.startSeconds).then(() => {
 			setTimeout(() => {
 				n.pause();
-			}, (t.endSeconds - t.startSeconds + nr) * 1e3);
+			}, (t.endSeconds - t.startSeconds + ir) * 1e3);
 		});
-	}, p = tr.padX * 2 + Math.max(1, r.length - 1) * tr.step, m = (e) => tr.padY + ($n - Math.max(-50, Math.min($n, e))) / 100 * (tr.height - 2 * tr.padY), h = (e) => tr.padX + e * tr.step;
+	}, p = rr.padX * 2 + Math.max(1, r.length - 1) * rr.step, m = (e) => rr.padY + (tr - Math.max(-50, Math.min(tr, e))) / 100 * (rr.height - 2 * rr.padY), h = (e) => rr.padX + e * rr.step;
 	return /* @__PURE__ */ (0, f.jsxs)("div", {
 		className: "studio",
 		children: [
@@ -11871,13 +11880,13 @@ function ar({ a: e, b: t }) {
 				className: "lead-small",
 				children: [
 					"The opening bars of Bach’s Allemande, played by two flutists. ",
-					Zn.performer,
+					$n.performer,
 					" plays a modern flute, measured against A4 = ",
-					Zn.a4Hz,
+					$n.a4Hz,
 					" Hz; ",
-					Qn.performer,
+					er.performer,
 					" plays a period flute that sounds about a semitone lower, so his notes are measured against A4 = ",
-					Qn.a4Hz,
+					er.a4Hz,
 					" Hz. Oscinote pairs the notes of the two takes, fits the tempo and compares each pair."
 				]
 			}),
@@ -11887,11 +11896,11 @@ function ar({ a: e, b: t }) {
 					/* @__PURE__ */ (0, f.jsxs)("p", { children: [
 						/* @__PURE__ */ (0, f.jsxs)("strong", { children: [Math.round(n.matchedShare * 100), " %"] }),
 						" of ",
-						Zn.performer,
+						$n.performer,
 						"’s notes paired with the same note"
 					] }),
 					n.tempoRatio !== null && /* @__PURE__ */ (0, f.jsxs)("p", { children: [
-						Qn.performer,
+						er.performer,
 						" plays the same bars ",
 						/* @__PURE__ */ (0, f.jsxs)("strong", { children: [n.tempoRatio.toFixed(2), "×"] }),
 						" slower"
@@ -11900,7 +11909,7 @@ function ar({ a: e, b: t }) {
 						"median distance from the note:",
 						" ",
 						/* @__PURE__ */ (0, f.jsxs)("strong", { children: [
-							Zn.performer,
+							$n.performer,
 							" ",
 							n.medianAbsA?.toFixed(1) ?? "—",
 							" ¢"
@@ -11908,14 +11917,14 @@ function ar({ a: e, b: t }) {
 						",",
 						" ",
 						/* @__PURE__ */ (0, f.jsxs)("strong", { children: [
-							Qn.performer,
+							er.performer,
 							" ",
 							n.medianAbsB?.toFixed(1) ?? "—",
 							" ¢"
 						] })
 					] }),
 					/* @__PURE__ */ (0, f.jsxs)("p", { children: [
-						Qn.performer,
+						er.performer,
 						" closer on ",
 						/* @__PURE__ */ (0, f.jsx)("strong", { children: n.closer }),
 						" notes, further on",
@@ -11937,17 +11946,17 @@ function ar({ a: e, b: t }) {
 						children: [
 							/* @__PURE__ */ (0, f.jsx)("span", { className: "dot a" }),
 							" ",
-							Zn.performer,
+							$n.performer,
 							" ",
 							/* @__PURE__ */ (0, f.jsx)("span", { className: "dot b" }),
 							" ",
-							Qn.performer,
+							er.performer,
 							" ",
 							/* @__PURE__ */ (0, f.jsxs)("span", {
 								className: "muted",
 								children: [
 									"· shaded band: within ±",
-									er,
+									nr,
 									" ¢ · click a note to listen"
 								]
 							})
@@ -11957,15 +11966,15 @@ function ar({ a: e, b: t }) {
 						className: "compare-scroll",
 						children: /* @__PURE__ */ (0, f.jsxs)("svg", {
 							width: p,
-							height: tr.height,
+							height: rr.height,
 							"aria-hidden": "true",
 							children: [
 								/* @__PURE__ */ (0, f.jsx)("rect", {
 									className: "band",
 									x: 0,
 									width: p,
-									y: m(er),
-									height: m(-15) - m(er)
+									y: m(nr),
+									height: m(-15) - m(nr)
 								}),
 								/* @__PURE__ */ (0, f.jsx)("line", {
 									className: "zero",
@@ -11994,10 +12003,10 @@ function ar({ a: e, b: t }) {
 									children: [
 										/* @__PURE__ */ (0, f.jsx)("rect", {
 											className: "hit",
-											x: h(t) - tr.step / 2,
-											width: tr.step,
+											x: h(t) - rr.step / 2,
+											width: rr.step,
 											y: 0,
-											height: tr.height
+											height: rr.height
 										}),
 										/* @__PURE__ */ (0, f.jsx)("line", {
 											className: "link",
@@ -12057,7 +12066,7 @@ function ar({ a: e, b: t }) {
 							/* @__PURE__ */ (0, f.jsx)("strong", { children: Be(c.midi) }),
 							" ·",
 							" ",
-							rr[s.intonation],
+							ar[s.intonation],
 							s.marginCents !== null && /* @__PURE__ */ (0, f.jsxs)("span", {
 								className: "muted",
 								children: [
@@ -12071,52 +12080,52 @@ function ar({ a: e, b: t }) {
 					/* @__PURE__ */ (0, f.jsxs)("div", {
 						className: "compare-detail-row",
 						children: [/* @__PURE__ */ (0, f.jsxs)("span", { children: [
-							Zn.performer,
+							$n.performer,
 							": ",
-							/* @__PURE__ */ (0, f.jsx)("strong", { children: gr(s.centsA) }),
+							/* @__PURE__ */ (0, f.jsx)("strong", { children: vr(s.centsA) }),
 							", spread ",
 							c.iqrCents.toFixed(1),
 							" ¢, at",
 							" ",
-							hr(c.startSeconds)
+							_r(c.startSeconds)
 						] }), /* @__PURE__ */ (0, f.jsx)(ee, {
 							size: "sm",
 							icon: ge,
 							onClick: () => {
 								u("a");
 							},
-							children: Zn.performer
+							children: $n.performer
 						})]
 					}),
 					/* @__PURE__ */ (0, f.jsxs)("div", {
 						className: "compare-detail-row",
 						children: [/* @__PURE__ */ (0, f.jsxs)("span", { children: [
-							Qn.performer,
+							er.performer,
 							": ",
-							/* @__PURE__ */ (0, f.jsx)("strong", { children: gr(s.centsB) }),
+							/* @__PURE__ */ (0, f.jsx)("strong", { children: vr(s.centsB) }),
 							", spread ",
 							l.iqrCents.toFixed(1),
 							" ¢, at",
 							" ",
-							hr(l.startSeconds)
+							_r(l.startSeconds)
 						] }), /* @__PURE__ */ (0, f.jsx)(ee, {
 							size: "sm",
 							icon: ge,
 							onClick: () => {
 								u("b");
 							},
-							children: Qn.performer
+							children: er.performer
 						})]
 					})
 				]
 			}),
-			/* @__PURE__ */ (0, f.jsx)(Sr, { recording: Zn }),
-			/* @__PURE__ */ (0, f.jsx)(Sr, { recording: Qn })
+			/* @__PURE__ */ (0, f.jsx)(wr, { recording: $n }),
+			/* @__PURE__ */ (0, f.jsx)(wr, { recording: er })
 		]
 	});
 }
 // demo/AnalysisDemo.tsx
-var or = [
+var cr = [
 	.5,
 	.6,
 	.7,
@@ -12125,16 +12134,16 @@ var or = [
 	1,
 	1.1,
 	1.25
-], sr = {
+], lr = {
 	min: 1,
 	max: 8
-}, cr = 96, lr = 300, ur = 12, dr = .15, fr = {
+}, ur = 96, dr = 300, fr = 12, pr = .15, mr = {
 	syrinx: "flat",
 	"allemande-goff": "sharp",
 	"allemande-murray": "sharp"
-}, pr = /* @__PURE__ */ new Map();
-function mr(e) {
-	let t = pr.get(e.id);
+}, hr = /* @__PURE__ */ new Map();
+function gr(e) {
+	let t = hr.get(e.id);
 	return t || (t = (async () => {
 		let t = await fetch(e.file);
 		if (!t.ok) throw Error(`${e.file}: ${String(t.status)}`);
@@ -12149,13 +12158,13 @@ function mr(e) {
 			peaks: pt(r),
 			result: a
 		};
-	})(), pr.set(e.id, t), t.catch(() => pr.delete(e.id))), t;
+	})(), hr.set(e.id, t), t.catch(() => hr.delete(e.id))), t;
 }
-var hr = (e) => {
+var _r = (e) => {
 	let t = Math.floor(e / 60);
 	return `${String(t)}:${(e - t * 60).toFixed(1).padStart(4, "0")}`;
-}, gr = (e) => `${e >= 0 ? "+" : "−"}${Math.abs(Math.round(e)).toString()} ¢`, _r = (e) => e.toFixed(1);
-function vr(e, t, n) {
+}, vr = (e) => `${e >= 0 ? "+" : "−"}${Math.abs(Math.round(e)).toString()} ¢`, yr = (e) => e.toFixed(1);
+function br(e, t, n) {
 	let r = Math.round((t - e.firstTime) / e.hopSeconds), i = e.f0[r] ?? 0, a = e.uncertainFrames.includes(r), o = e.notes.find((e) => t >= e.startSeconds && t <= e.endSeconds) ?? null;
 	if (i <= 0) return {
 		kind: "silence",
@@ -12170,7 +12179,7 @@ function vr(e, t, n) {
 		note: o
 	};
 }
-function yr() {
+function xr() {
 	let [e, t] = (0, d.useState)("syrinx");
 	return /* @__PURE__ */ (0, f.jsxs)("div", {
 		className: "demo",
@@ -12209,14 +12218,14 @@ function yr() {
 					children: "Goff · Murray"
 				})]
 			})]
-		}), e === "compare" ? /* @__PURE__ */ (0, f.jsx)(ir, {}) : /* @__PURE__ */ (0, f.jsx)(br, { recording: Kn.find((t) => t.id === e) }, e)]
+		}), e === "compare" ? /* @__PURE__ */ (0, f.jsx)(or, {}) : /* @__PURE__ */ (0, f.jsx)(Sr, { recording: Kn.find((t) => t.id === e) }, e)]
 	});
 }
-function br({ recording: e }) {
+function Sr({ recording: e }) {
 	let [t, n] = (0, d.useState)(null), [r, i] = (0, d.useState)(!1);
 	return (0, d.useEffect)(() => {
 		let t = !0;
-		return mr(e).then((e) => {
+		return gr(e).then((e) => {
 			t && n(e);
 		}, (e) => {
 			console.error("demo recording", e), t && i(!0);
@@ -12227,7 +12236,7 @@ function br({ recording: e }) {
 		className: "demo-status",
 		role: "alert",
 		children: L.failed
-	}) : t ? /* @__PURE__ */ (0, f.jsx)(xr, {
+	}) : t ? /* @__PURE__ */ (0, f.jsx)(Cr, {
 		recording: e,
 		loaded: t
 	}) : /* @__PURE__ */ (0, f.jsx)("p", {
@@ -12236,9 +12245,9 @@ function br({ recording: e }) {
 		children: L.analysing
 	});
 }
-function xr({ recording: e, loaded: t }) {
-	let { result: n } = t, r = t.samples.length / t.sampleRate, i = fr[e.id], a = (0, d.useRef)(() => void 0), o = (0, d.useMemo)(() => {
-		let e = new Jn(t.samples, t.sampleRate, {
+function Cr({ recording: e, loaded: t }) {
+	let { result: n } = t, r = t.samples.length / t.sampleRate, i = mr[e.id], a = (0, d.useRef)(() => void 0), o = (0, d.useMemo)(() => {
+		let e = new Xn(t.samples, t.sampleRate, {
 			a: 0,
 			b: r,
 			enabled: !1
@@ -12274,11 +12283,11 @@ function xr({ recording: e, loaded: t }) {
 		v(e), o.setLoop(e), e.enabled && (s < e.a || s > e.b) && C(e.a);
 	}, T = (e) => {
 		te({
-			a: Math.max(0, e.startSeconds - dr),
-			b: Math.min(r, e.endSeconds + dr),
+			a: Math.max(0, e.startSeconds - pr),
+			b: Math.min(r, e.endSeconds + pr),
 			enabled: !0
-		}), b(e.index), g(Math.min(sr.max, Math.max(2, Math.round(r / (e.endSeconds - e.startSeconds + 1)))));
-	}, ne = Ot(r, h, s), E = (0, d.useMemo)(() => zn(n), [n]), re = (0, d.useMemo)(() => Hn(n, (e) => e.toFixed(0)), [n]), ie = (0, d.useMemo)(() => Un(n, ur), [n]), ae = vr(n, s, i), oe = n.notes.filter((e) => e.flags.length > 0), se = _.enabled ? _ : null, ce = {
+		}), b(e.index), g(Math.min(lr.max, Math.max(2, Math.round(r / (e.endSeconds - e.startSeconds + 1)))));
+	}, ne = Ot(r, h, s), E = (0, d.useMemo)(() => zn(n), [n]), re = (0, d.useMemo)(() => Hn(n, (e) => e.toFixed(0)), [n]), ie = (0, d.useMemo)(() => Un(n, fr), [n]), ae = br(n, s, i), oe = n.notes.filter((e) => e.flags.length > 0), se = _.enabled ? _ : null, ce = {
 		a: L.loopA,
 		b: L.loopB
 	}, le = n.summary;
@@ -12292,7 +12301,7 @@ function xr({ recording: e, loaded: t }) {
 					/* @__PURE__ */ (0, f.jsxs)("p", { children: [
 						"median distance from the nearest note",
 						" ",
-						/* @__PURE__ */ (0, f.jsx)("strong", { children: le.medianAbsOffsetCents === null ? "—" : `${_r(le.medianAbsOffsetCents)} ¢` })
+						/* @__PURE__ */ (0, f.jsx)("strong", { children: le.medianAbsOffsetCents === null ? "—" : `${yr(le.medianAbsOffsetCents)} ¢` })
 					] }),
 					/* @__PURE__ */ (0, f.jsxs)("p", { children: [
 						"pitch reference ",
@@ -12320,9 +12329,9 @@ function xr({ recording: e, loaded: t }) {
 						className: "studio-time",
 						"aria-live": "off",
 						children: [
-							hr(s),
+							_r(s),
 							" / ",
-							hr(r)
+							_r(r)
 						]
 					}),
 					/* @__PURE__ */ (0, f.jsx)("input", {
@@ -12333,7 +12342,7 @@ function xr({ recording: e, loaded: t }) {
 						step: .01,
 						value: s,
 						"aria-label": L.timeline,
-						"aria-valuetext": hr(s),
+						"aria-valuetext": _r(s),
 						onChange: (e) => {
 							C(Number(e.currentTarget.value));
 						}
@@ -12349,7 +12358,7 @@ function xr({ recording: e, loaded: t }) {
 									let t = Number(e.currentTarget.value);
 									m(t), o.setSpeed(t);
 								},
-								children: or.map((e) => /* @__PURE__ */ (0, f.jsxs)("option", {
+								children: cr.map((e) => /* @__PURE__ */ (0, f.jsxs)("option", {
 									value: e,
 									children: [Math.round(e * 100), " %"]
 								}, e))
@@ -12374,9 +12383,9 @@ function xr({ recording: e, loaded: t }) {
 						children: [
 							L.loop,
 							" ",
-							hr(_.a),
+							_r(_.a),
 							"–",
-							hr(_.b)
+							_r(_.b)
 						]
 					}),
 					/* @__PURE__ */ (0, f.jsx)(ee, {
@@ -12410,9 +12419,9 @@ function xr({ recording: e, loaded: t }) {
 								size: "sm",
 								icon: D,
 								label: L.zoomOut,
-								disabled: h <= sr.min,
+								disabled: h <= lr.min,
 								onClick: () => {
-									g((e) => Math.max(sr.min, e / 2));
+									g((e) => Math.max(lr.min, e / 2));
 								}
 							}),
 							/* @__PURE__ */ (0, f.jsxs)("span", {
@@ -12423,9 +12432,9 @@ function xr({ recording: e, loaded: t }) {
 								size: "sm",
 								icon: be,
 								label: L.zoomIn,
-								disabled: h >= sr.max,
+								disabled: h >= lr.max,
 								onClick: () => {
-									g((e) => Math.min(sr.max, e * 2));
+									g((e) => Math.min(lr.max, e * 2));
 								}
 							})
 						]
@@ -12446,7 +12455,7 @@ function xr({ recording: e, loaded: t }) {
 					/* @__PURE__ */ (0, f.jsxs)("span", { children: [ae.hz.toFixed(1), " Hz"] }),
 					/* @__PURE__ */ (0, f.jsx)("span", {
 						className: Math.abs(ae.offset) > 15 ? "off" : "near",
-						children: gr(ae.offset)
+						children: vr(ae.offset)
 					}),
 					/* @__PURE__ */ (0, f.jsxs)("span", {
 						className: "muted",
@@ -12463,7 +12472,7 @@ function xr({ recording: e, loaded: t }) {
 			/* @__PURE__ */ (0, f.jsx)(Bt, {
 				peaks: t.peaks,
 				sampleRate: t.sampleRate,
-				height: cr,
+				height: ur,
 				view: ne,
 				loop: se,
 				cursor: s,
@@ -12482,7 +12491,7 @@ function xr({ recording: e, loaded: t }) {
 				points: E,
 				range: ie,
 				noteLabel: (e) => Be(e, i),
-				height: lr,
+				height: dr,
 				view: ne,
 				loop: se,
 				cursor: s,
@@ -12513,22 +12522,22 @@ function xr({ recording: e, loaded: t }) {
 						children: [
 							/* @__PURE__ */ (0, f.jsx)("span", {
 								className: "studio-note-time",
-								children: hr(e.startSeconds)
+								children: _r(e.startSeconds)
 							}),
 							/* @__PURE__ */ (0, f.jsx)("span", {
 								className: "studio-note-name",
 								children: Be(e.midi, i)
 							}),
-							/* @__PURE__ */ (0, f.jsx)("span", { children: gr(e.centsOffset) }),
+							/* @__PURE__ */ (0, f.jsx)("span", { children: vr(e.centsOffset) }),
 							/* @__PURE__ */ (0, f.jsxs)("span", {
 								className: "muted",
 								children: [
 									"spread ",
-									_r(e.iqrCents),
+									yr(e.iqrCents),
 									" ¢",
-									e.vibrato ? ` · vibrato ${_r(e.vibrato.rateHz)} Hz, ±${_r(e.vibrato.extentCents)} ¢` : "",
+									e.vibrato ? ` · vibrato ${yr(e.vibrato.rateHz)} Hz, ±${yr(e.vibrato.extentCents)} ¢` : "",
 									" · ",
-									e.flags.map((e) => Xn[e]).join(", ")
+									e.flags.map((e) => Qn[e]).join(", ")
 								]
 							}),
 							/* @__PURE__ */ (0, f.jsxs)("span", {
@@ -12553,11 +12562,11 @@ function xr({ recording: e, loaded: t }) {
 					}, e.index)) })
 				]
 			}),
-			/* @__PURE__ */ (0, f.jsx)(Sr, { recording: e })
+			/* @__PURE__ */ (0, f.jsx)(wr, { recording: e })
 		]
 	});
 }
-function Sr({ recording: e }) {
+function wr({ recording: e }) {
 	return /* @__PURE__ */ (0, f.jsxs)("p", {
 		className: "demo-credit",
 		children: [
@@ -12590,8 +12599,8 @@ function Sr({ recording: e }) {
 	});
 }
 // demo/main.tsx
-var Cr = document.getElementById("analysis-demo");
-Cr && (Cr.dataset.theme = "dark", (0, Qt.createRoot)(Cr).render(/* @__PURE__ */ (0, f.jsx)(d.StrictMode, { children: /* @__PURE__ */ (0, f.jsx)(m, {
-	strings: Yn,
-	children: /* @__PURE__ */ (0, f.jsx)(yr, {})
+var Tr = document.getElementById("analysis-demo");
+Tr && (Tr.dataset.theme = "dark", (0, Qt.createRoot)(Tr).render(/* @__PURE__ */ (0, f.jsx)(d.StrictMode, { children: /* @__PURE__ */ (0, f.jsx)(m, {
+	strings: Zn,
+	children: /* @__PURE__ */ (0, f.jsx)(xr, {})
 }) })));
